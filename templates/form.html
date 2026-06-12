@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Równanie kwadratowe</title>
+    <link href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css" rel="stylesheet">
+</head>
+<body>
+
+<section class="section">
+<div class="container">
+
+<div class="box">
+    <h1 class="title has-text-centered">Kalkulator równania kwadratowego</h1>
+
+    {% if error %}
+        <div class="notification is-danger">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST">
+        <div class="field">
+            <label class="label">a</label>
+            <input class="input" name="a" value="{{ a }}">
+        </div>
+
+        <div class="field">
+            <label class="label">b</label>
+            <input class="input" name="b" value="{{ b }}">
+        </div>
+
+        <div class="field">
+            <label class="label">c</label>
+            <input class="input" name="c" value="{{ c }}">
+        </div>
+
+        <button class="button is-primary is-fullwidth">Oblicz</button>
+    </form>
+</div>
+
+{% if result %}
+<div class="box">
+    <h2 class="title">Rozwiązanie</h2>
+
+    <p><b>Δ = b² - 4ac</b></p>
+    <p>Δ = {{ result.b }}² - 4·{{ result.a }}·{{ result.c }}</p>
+    <p><b>Δ = {{ result.delta }}</b></p>
+
+    {% if result.delta > 0 %}
+
+    <p><strong>Wzór na x₁:</strong></p>
+    <p>
+        x₁ = (-b - √Δ) / 2a
+    </p>
+    <p>
+        x₁ = (-({{ result.b }}) - √{{ result.delta }}) / (2 · {{ result.a }})
+    </p>
+    <p>
+        x₁ = {{ result.x1 }}
+    </p>
+    <br>
+    <p><strong>Wzór na x₂:</strong></p>
+    <p>
+        x₂ = (-b + √Δ) / 2a
+    </p>
+    <p>
+        x₂ = (-({{ result.b }}) + √{{ result.delta }}) / (2 · {{ result.a }})
+    </p>
+    <p>
+        x₂ = {{ result.x2 }}
+    </p>
+    {% elif result.delta == 0 %}
+        <p><strong>Wzór na x:</strong></p>
+    <p>
+    x = -b / 2a
+    </p>
+
+    <p>
+        x = -({{ result.b }}) / (2 · {{ result.a }})
+    </p>
+
+    <p>
+        x = {{ result.x1 }}
+    </p>
+    {% else %}
+        <p>Brak rozwiązań rzeczywistych</p>
+    {% endif %}
+
+    <a href="/" class="button is-link mt-3">Oblicz kolejne</a>
+</div>
+{% endif %}
+
+</div>
+</section>
+
+</body>
+</html>
